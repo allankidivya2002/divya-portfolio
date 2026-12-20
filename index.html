@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Allanki Divya Kamala, MBA candidate in Artificial Intelligence and Data Science, interested in data science and analytics.">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Allanki Divya Kamala | Data &amp; AI Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #637087;
+      --line: #e3e7ef;
+      --accent: #4b5bdc;
+      --accent-soft: #edf0ff;
+      --tag: #f0f2f7;
+      --shadow: 0 18px 55px rgba(25, 35, 65, .07);
+      --focus: #bd5cff;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101522;
+      --panel: #171f30;
+      --text: #edf1fb;
+      --muted: #a9b4c8;
+      --line: #2b3549;
+      --accent: #aab4ff;
+      --accent-soft: #252e50;
+      --tag: #222c40;
+      --shadow: 0 18px 55px rgba(0, 0, 0, .22);
+      --focus: #e1a8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .2s ease, color .2s ease;
+    }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+      border-radius: 5px;
+    }
+    .layout {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 34px 28px;
+      display: grid;
+      grid-template-columns: minmax(275px, 350px) minmax(0, 1fr);
+      gap: 52px;
+      align-items: start;
+    }
+    .intro {
+      position: sticky;
+      top: 34px;
+      min-height: calc(100vh - 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 38px 30px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2.35rem, 4vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .role { margin: 0 0 18px; font-size: 1.08rem; font-weight: 650; }
+    .summary { color: var(--muted); margin: 0; }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #35a875; }
+    .side-bottom { margin-top: 42px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; font-size: .92rem; font-weight: 650; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--text); background: var(--panel); cursor: pointer; font: inherit; font-size: .88rem;
+    }
+    .content { min-width: 0; padding: 8px 0 36px; }
+    .section { padding: 25px 0 32px; border-bottom: 1px solid var(--line); }
+    .section:first-child { padding-top: 10px; }
+    .section:last-child { border-bottom: 0; }
+    .section-heading {
+      display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px;
+      font-size: 1.45rem; letter-spacing: -.025em;
+    }
+    .section-heading::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    .item { margin: 0 0 23px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-top { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    h3 { margin: 0; font-size: 1.06rem; line-height: 1.4; }
+    .date { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+    .subline { margin: 5px 0 8px; color: var(--accent); font-weight: 600; font-size: .93rem; }
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: var(--tag); color: var(--muted); font-size: .82rem; font-weight: 600;
+    }
+    details {
+      margin-top: 12px; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--panel); overflow: hidden;
+    }
+    summary {
+      cursor: pointer; padding: 13px 16px; color: var(--accent); font-weight: 700;
+      list-style-position: inside;
+    }
+    details .details-body { padding: 0 18px 15px; color: var(--muted); }
+    .skill-group { margin-bottom: 18px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group strong { display: block; margin-bottom: 8px; }
+    .contact-card {
+      padding: 20px; border: 1px solid var(--line); border-radius: 16px;
+      background: var(--panel);
+    }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 12px; overflow-wrap: anywhere; }
+    footer { padding-top: 25px; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 820px) {
+      .layout { display: block; padding: 16px; }
+      .intro { position: relative; top: auto; min-height: 0; padding: 30px 24px; }
+      .side-bottom { margin-top: 30px; }
+      .content { padding: 20px 4px 30px; }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 15px; }
+      .layout { padding: 10px; }
+      .intro { border-radius: 18px; padding: 25px 20px; }
+      h1 { font-size: 2.45rem; }
+      .item-top { display: block; }
+      .date { display: block; margin-top: 4px; white-space: normal; }
+      .section { padding: 23px 0 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="intro" aria-label="Introduction">
+      <div>
+        <div class="eyebrow">Personal portfolio</div>
+        <h1>Allanki<br>Divya Kamala</h1>
+        <p class="role">MBA Candidate · AI &amp; Data Science</p>
+        <p class="summary">Building a foundation in data science and analytics to turn data into clear, useful insights.</p>
+        <div class="availability"><span class="dot" aria-hidden="true"></span> Interested in internships and entry-level opportunities</div>
+      </div>
+      <div class="side-bottom">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+          <span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Dark mode</span>
+        </button>
+        <nav class="socials" aria-label="Contact links">
+          <a href="mailto:allankidivya@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/divya-allanki-157026437" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="section" id="education">
+        <h2 class="section-heading">Education</h2>
+        <article class="item">
+          <div class="item-top">
+            <h3>MBA — Artificial Intelligence and Data Science</h3>
+            <span class="date">Aug 2026 – May 2028</span>
+          </div>
+          <p class="subline">Lovely Professional University</p>
+          <p class="muted">Currently pursuing postgraduate study focused on the intersection of artificial intelligence, data science and business.</p>
+        </article>
+        <article class="item">
+          <div class="item-top">
+            <h3>B.Tech — Computer Science Engineering (Data Science)</h3>
+            <span class="date">2020 – 2024</span>
+          </div>
+          <p class="subline">Kakinada Institute of Engineering and Technology</p>
+          <p class="muted">CGPA: 7.2</p>
+        </article>
+      </section>
+
+      <section class="section" id="experience">
+        <h2 class="section-heading">Internship</h2>
+        <article class="item">
+          <div class="item-top">
+            <h3>Salesforce Administrator Virtual Intern</h3>
+            <span class="date">Aug – Oct 2022 · 8 weeks</span>
+          </div>
+          <p class="subline">Smart Internz</p>
+          <p>Covered Salesforce fundamentals, Sales Cloud and Service Cloud, along with flow automation, reports and dashboards.</p>
+          <div class="tags">
+            <span class="tag">Salesforce</span><span class="tag">Sales Cloud</span>
+            <span class="tag">Service Cloud</span><span class="tag">Flow Automation</span>
+            <span class="tag">Reports &amp; Dashboards</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="projects">
+        <h2 class="section-heading">Projects &amp; Research</h2>
+        <article class="item">
+          <h3>Air Quality Index (AQI) Prediction Using Machine Learning</h3>
+          <p class="muted">A team project exploring machine learning approaches for AQI prediction. Led a team of five.</p>
+          <details>
+            <summary>View project details</summary>
+            <div class="details-body">
+              <p>Models used:</p>
+              <ul>
+                <li>Random Forest</li>
+                <li>Decision Trees</li>
+                <li>XGBoost</li>
+              </ul>
+              <p>Role: Team leader for a five-member team.</p>
+            </div>
+          </details>
+        </article>
+        <article class="item">
+          <h3>Research Chapter: Capital Structure of Eternal Limited</h3>
+          <p class="muted">A research chapter on the capital structure of Eternal Limited, published in the IIP Series.</p>
+          <details>
+            <summary>View research details</summary>
+            <div class="details-body">
+              <p>Research topic: Capital structure of Eternal Limited.</p>
+              <p>Publication series: IIP Series.</p>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <section class="section" id="skills">
+        <h2 class="section-heading">Skills</h2>
+        <div class="skill-group">
+          <strong>Technical</strong>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">SQL (MySQL)</span>
+            <span class="tag">MS Excel</span><span class="tag">Google Colab</span>
+            <span class="tag">MySQL Workbench</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <strong>Professional</strong>
+          <div class="tags">
+            <span class="tag">Analytical Thinking</span><span class="tag">Communication</span>
+            <span class="tag">Teamwork</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="certifications">
+        <h2 class="section-heading">Certifications</h2>
+        <ul>
+          <li>Data Analysis with Python — IBM</li>
+          <li>Python 101 for Data Science — IBM</li>
+          <li>Advanced Python</li>
+          <li>Data Analytics — Edunet Foundation</li>
+        </ul>
+      </section>
+
+      <section class="section" id="activities">
+        <h2 class="section-heading">Community &amp; Activities</h2>
+        <ul>
+          <li>National Service Scheme (NSS)</li>
+          <li>College hackathon</li>
+          <li>Python workshop</li>
+        </ul>
+      </section>
+
+      <section class="section" id="contact">
+        <h2 class="section-heading">Contact</h2>
+        <div class="contact-card">
+          <p>If you are looking for an intern or an entry-level candidate in data science or analytics, feel free to connect.</p>
+          <div class="contact-links">
+            <a href="mailto:allankidivya@gmail.com">allankidivya@gmail.com</a>
+            <a href="https://www.linkedin.com/in/divya-allanki-157026437" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>
+          </div>
+        </div>
+      </section>
+      <footer>© <span id="year"></span> Allanki Divya Kamala</footer>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+    const icon = document.getElementById('themeIcon');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      label.textContent = dark ? 'Light mode' : 'Dark mode';
+      icon.textContent = dark ? '☀' : '◐';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#101522' : '#f6f7fb';
+    }
+    const savedTheme = localStorage.getItem('divya-portfolio-theme');
+    const preferredDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(savedTheme || (preferredDark ? 'dark' : 'light'));
+
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      localStorage.setItem('divya-portfolio-theme', nextTheme);
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
